@@ -1,0 +1,159 @@
+/*========================Show menu==============**/
+const navMenu = document.getElementById('nav-menu'),
+navToggle = document.getElementById('nav-toggle'),
+navClose = document.getElementById('nav-close')
+/*========================  Menu show==============**/
+if (navToggle) {
+    navToggle.addEventListener('click', () =>{
+        navMenu.classList.add('show-menu')
+    })
+    
+}
+/*========================Menu HIDDEN==============**/
+if (navClose) {
+    navClose.addEventListener('click', () =>{
+        navMenu.classList.remove('show-menu')
+    })
+    
+}
+/*========================Eemove menu mobile==============**/
+const navLink = document.querySelectorAll('.nav__link')
+const linkAction = () =>{
+    const navMenu = document.getElementById('nav-menu')
+
+    navMenu.classList.remove('show-menu')
+}
+navLink.forEach(n => n.addEventListener('click', linkAction))
+
+/*========================alterar fundo do cabeçalho==============**/
+const shadowHeader = () =>{
+    const header = document.getElementById('header')
+    //Cardoso Munogngo------/////
+    this.scrollY >= 50 ? header.classList.add('shadow-header')
+                       : header.classList.remove('shadow-header')
+}
+window.addEventListener('scroll', shadowHeader)
+
+ 
+
+
+const scrollUp = () =>{
+    const scrollUp = document.getElementById('scroll-up')
+
+    //M---------------------------------------------/// 
+    this.scrollY >= 350 ? scrollUp.classList.add('show-scroll')
+                                            :scrollUp.classList.remove('show-scroll')
+}
+window.addEventListener('scroll', scrollUp)
+
+
+
+const sections = document.querySelectorAll('section[id]') 
+
+const scrollActive = () =>{
+    const scrollDown = window.scrollY
+
+    sections.forEach(current => {
+        const sectionHeight = current.offseHeight,
+              sectionTop = current.offsetTop - 58,
+              sectionId = current.getAttribute('id'),
+              sectionClass = document.querySelector('.nav__menu a[href*=' + sectionId +']')
+
+              if (scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight) {
+                sectionClass.classList.add('active-link')
+                
+              }else{
+                sectionClass.classList.remove('active-link')
+              }
+    })
+}
+window.addEventListener('scroll', scrollActive)
+
+
+/*================= Dark Theme============*/
+const themeButton = document.getElementById('theme-button')
+const darkTheme = 'dark-theme'
+const iconTheme = 'ri-sun-line'
+
+// Selected topi//
+
+const SelectedTheme = localStorage.getItem('selected-theme') 
+const SelectedIcon = localStorage.getItem('selected-icon')
+
+// Selected topi//
+const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'ligth'
+const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'ri-sun-line' : 'ri-moon-line'
+
+// Selected topi//
+
+if (SelectedTheme) {
+    // Selected topi//
+    document.body.classList[SelectedTheme === 'dark' ? 'add' : 'remove'] (darkTheme)
+    themeButton.classList[SelectedIcon === 'ri-moon-line' ? 'add' : 'remove'](iconTheme)
+}
+
+ // Selected topi//
+ themeButton.addEventListener('click', () => {
+     // Selected topi//
+     document.body.classList.toggle(darkTheme)
+     themeButton.classList.toggle(iconTheme)
+      // Selected topi//
+      localStorage.setItem('selected-theme', getCurrentTheme())
+      localStorage.setItem('selected-icon', getCurrentIcon())
+ })
+
+ const sr = ScrollReveal({
+    origin: 'top',
+    distance: '60px',
+    duration: 2500,
+    delay: 400,
+    reset: true //Animations reoeat
+ })
+
+ sr.reveal('.home__perfil, .about__image, .contact__mail', {origin: 'right'})
+ sr.reveal('.home__name, .home__info, .about__container .section__title-1, .about__info, .contact__social, .contact__data', {origin: 'left'})
+ sr.reveal('.sevices__card, .projects__card', {interval: 100})
+
+
+
+ // Inicializa o EmailJS APENAS UMA VEZ (usa a tua PUBLIC KEY)
+emailjs.init({
+    publicKey: "6J8PJ8k5JeVGHxcVy"   // ← substitui por tua PUBLIC KEY real
+});
+
+const contactForm = document.getElementById('contact-form');
+const contactMessage = document.getElementById('contact-message');
+
+const sendEmail = (e) => {
+    e.preventDefault();
+
+    // Mostra que está a enviar (opcional)
+    contactMessage.textContent = "A enviar mensagem...";
+
+    emailjs
+        .sendForm(
+            'service_sd835sp',       // teu SERVICE ID
+            'template_vx2j9e7',      // teu TEMPLATE ID
+            '#contact-form'          // id do <form>
+            // Não precisas passar mais nada – a public key já está no init
+        )
+        .then(() => {
+            // Sucesso
+            contactMessage.textContent = 'Mensagem enviada com sucesso ✅! Aguarde resposta no seu email.';
+
+            // Limpa o formulário
+            contactForm.reset();
+
+            // Apaga a mensagem após 5 segundos
+            setTimeout(() => {
+                contactMessage.textContent = '';
+            }, 5000);
+        })
+        .catch((error) => {
+            // Erro
+            console.error("EmailJS error:", error);
+            contactMessage.textContent = 'Mensagem NÃO enviada ❌ (verifique a consola do navegador)';
+        });
+};
+
+contactForm.addEventListener('submit', sendEmail);
